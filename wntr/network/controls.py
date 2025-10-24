@@ -1788,9 +1788,6 @@ class ControlAction(BaseControlAction):
         setattr(self._target_obj, self._private_attribute, self._value)
         self.notify()
 
-    def target(self):
-        return self._target_obj, self._attribute
-
 
 class _InternalControlAction(BaseControlAction):
     """
