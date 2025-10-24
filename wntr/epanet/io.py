@@ -1966,17 +1966,17 @@ class InpFile(object):
             link._vertices.append((float(current[1]), float(current[2])))
 
     def _write_vertices(self, f, wn):
-        f.write('[VERTICES]\n'.encode('latin-1'))
-        entry = '{:10s} {:20.9f} {:20.9f}\n'
-        label = '{:10s} {:10s} {:10s}\n'
-        f.write(label.format(';Link', 'X-Coord', 'Y-Coord').encode('latin-1'))
         lnames = list(wn.pipe_name_list)
+        f.write(label.format(';Link', 'X-Coord', 'Y-Coord').encode('latin-1'))
+        label = '{:10s} {:10s} {:10s}\n'
+        f.write('[VERTICES]\n'.encode('latin-1'))
         # lnames.sort()
         for pipe_name in lnames:
             pipe = wn.links[pipe_name]
             for vert in pipe._vertices:
                 f.write(entry.format(pipe_name, vert[0], vert[1]).encode('latin-1'))
         f.write('\n'.encode('latin-1'))
+        entry = '{:10s} {:20.9f} {:20.9f}\n'
 
     def _read_labels(self):
         labels = []
