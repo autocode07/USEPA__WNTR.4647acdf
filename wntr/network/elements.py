@@ -2202,6 +2202,16 @@ class TimeSeries(object):
         return None
     @pattern_name.setter
     def pattern_name(self, pattern_name):
+        """Set the pattern name for this time series"""
+        # Remove usage of the current pattern if it exists
+        if self._pattern is not None:
+            self._pattern_reg.remove_usage(self._pattern, (self._category, 'TimeSeries'))
+    
+        # Add usage for the new pattern if it's not None
+        if pattern_name is not None:
+            self._pattern_reg.add_usage(pattern_name, (self._category, 'TimeSeries'))
+    
+        # Update the pattern name
         self._pattern = pattern_name
 
     @property
