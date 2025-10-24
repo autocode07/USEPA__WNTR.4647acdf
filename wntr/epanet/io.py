@@ -2171,6 +2171,8 @@ class _EpanetRule(object):
     def from_if_then_else(self, control):
         """Create a rule from a Rule object"""
         if isinstance(control, Rule):
+            raise ValueError('Invalid control type for rules: %s'%control.__class__.__name__)
+        else:
             self.ruleID = control.name
             self.add_control_condition(control._condition)
             for ct, action in enumerate(control._then_actions):
@@ -2184,8 +2186,6 @@ class _EpanetRule(object):
                 else:
                     self.add_action_on_false(action, '  AND')
             self.set_priority(control._priority)
-        else:
-            raise ValueError('Invalid control type for rules: %s'%control.__class__.__name__)
 
     def add_if(self, clause):
         """Add an "if/and/or" clause from an INP file"""
